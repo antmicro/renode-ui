@@ -25,7 +25,7 @@
       const termEndpoint = typeToEndpoint(panelType, machine, uart);
       const term = new ExtendedHterm({
         profileId: panelType,
-        interactible: panelType === 'Monitor' || panelType === 'UARTs',
+        interactible: panelType === 'Monitor' || panelType === 'UART',
         metadata: { panelType },
         onResize: (width, height) => {
           wsManager.resizeTerminal(termEndpoint, width, height);

@@ -24,14 +24,14 @@ test('test running script, opening uart windows and interacting with them', asyn
 }) => {
   await enterCommand(monitor, 's @scripts/single-node/x86.resc');
 
-  // wait for uarts to appear
-  const uartBtn = await getTerminalTabLocator(page, 'UARTs-btn');
+  // wait for uart to appear
+  const uartBtn = await getTerminalTabLocator(page, 'UART-btn');
 
   const monitorBtn = await getTerminalTabLocator(page, 'Monitor-btn');
   await monitorBtn.click({ position: { x: 1, y: 1 } });
   await expect(monitor.getByText('(x86)')).toBeVisible();
 
-  // go back to the uarts
+  // go back to the uart pane
   await uartBtn.click();
 
   const machSelectBtn = page.getByTestId('Machine selection-btn');
@@ -50,7 +50,7 @@ test('test running script, opening uart windows and interacting with them', asyn
   // close dropdown
   await machSelectBtn.click();
 
-  // Now uarts list should be populated
+  // Now uart list should be populated
   const uartSelectOptions = uartSelectBtn.locator('.items-list > button');
   await uartSelectBtn.click();
   await expect(uartSelectOptions.first(), `There should be only one UART available`).toHaveCount(1);
@@ -62,7 +62,7 @@ test('test running script, opening uart windows and interacting with them', asyn
   // close dropdown
   await uartSelectBtn.click();
 
-  const uart = await getTerminalLocator(page, 'UARTs');
+  const uart = await getTerminalLocator(page, 'UART');
   await expect(uart.getByText('U-Boot 2012.04 (May 08 2012 - 23:40:03)')).toBeVisible();
   await uart.pressSequentially('version');
   await expect(uart.getByText('boot > version')).toBeVisible();

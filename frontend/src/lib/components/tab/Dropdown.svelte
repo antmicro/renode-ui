@@ -34,7 +34,7 @@
   <div class="group">
     <div class="group-header">Peripherals</div>
     <div class="group-items">
-      {@render GroupItem('UARTs', ArrowRightLeft)}
+      {@render GroupItem('UART', ArrowRightLeft)}
       {@render GroupItem('Sensors', Radio)}
       {@render GroupItem('Displays', Monitor)}
       {@render GroupItem('SPI', ArrowRightLeft)}

@@ -4,7 +4,7 @@ import { SocketConsole, type ExtendedHterm } from './components/panels/ExtendedH
 import { ActionsManager } from './actions.svelte';
 import { toast } from '$lib/aesir/src/index.js';
 
-type Terminalable = 'Monitor' | 'Renode Logs' | 'UARTs';
+type Terminalable = 'Monitor' | 'Renode Logs' | 'UART';
 export type PanelType =
   | Terminalable
   | 'Sensors'

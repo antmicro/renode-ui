@@ -35,7 +35,7 @@ async function testX86UART(page: Page) {
   // close dropdown
   await machSelectBtn.click();
 
-  // Now uarts list should be populated
+  // Now uart list should be populated
   const uartSelectOptions = uartSelectBtn.locator('.items-list > button');
   await uartSelectBtn.click();
   await expect(uartSelectOptions.first(), `There should be only one UART available`).toHaveCount(1);
@@ -48,23 +48,23 @@ async function testX86UART(page: Page) {
   await uartSelectBtn.click();
 }
 
-test('test open empty uarts page', async ({ page, fixtures: { loggerTabBtn } }) => {
+test('test open empty uart pane', async ({ page, fixtures: { loggerTabBtn } }) => {
   await loggerTabBtn.locator('.left-group').click();
   await expect(loggerTabBtn.locator('.group-item')).toHaveCount(0);
 
   await openPanelDropdown(loggerTabBtn);
-  await loggerTabBtn.getByTestId('UARTs-option').click();
+  await loggerTabBtn.getByTestId('UART-option').click();
   await expect(page.locator('.uart-main .empty')).toHaveText('No machines');
 });
 
-test('test UARTs panel with machine with zero uarts', async ({
+test('test UART pane with machine with zero uarts', async ({
   page,
   fixtures: { loggerTabBtn, monitor },
 }) => {
   await enterCommand(monitor, 'mach create');
 
   await openPanelDropdown(loggerTabBtn);
-  await loggerTabBtn.getByTestId('UARTs-option').click();
+  await loggerTabBtn.getByTestId('UART-option').click();
   await expect(page.locator('.uart-main .empty')).toHaveText('Select machine and UART');
 });
 
@@ -74,8 +74,8 @@ test('test running script, open uart and close it on button click', async ({
 }) => {
   await enterCommand(monitor, 's @scripts/single-node/x86.resc');
 
-  // wait for uarts to appear
-  const uartBtn = await getTerminalTabLocator(page, 'UARTs-btn');
+  // wait for uart to appear
+  const uartBtn = await getTerminalTabLocator(page, 'UART-btn');
 
   const monitorBtn = await getTerminalTabLocator(page, 'Monitor-btn');
   await monitorBtn.click({ position: { x: 1, y: 1 } });
@@ -86,7 +86,7 @@ test('test running script, open uart and close it on button click', async ({
 
   await testX86UART(page);
 
-  const uart = await getTerminalLocator(page, 'UARTs');
+  const uart = await getTerminalLocator(page, 'UART');
   await uartBtn.getByTestId('close-panel-btn').click();
 
   await assertClearSuccessful(uart, uartBtn, monitor);
@@ -98,7 +98,7 @@ test("test running script, open uart and close it by typing 'Clear' command", as
 }) => {
   await enterCommand(monitor, 's @scripts/single-node/x86.resc');
 
-  const uartBtn = await getTerminalTabLocator(page, 'UARTs-btn');
+  const uartBtn = await getTerminalTabLocator(page, 'UART-btn');
 
   const monitorBtn = await getTerminalTabLocator(page, 'Monitor-btn');
   await monitorBtn.click({ position: { x: 1, y: 1 } });
@@ -107,7 +107,7 @@ test("test running script, open uart and close it by typing 'Clear' command", as
   await uartBtn.click();
 
   await testX86UART(page);
-  const uart = await getTerminalLocator(page, 'UARTs');
+  const uart = await getTerminalLocator(page, 'UART');
 
   // Switch back to terminal and clear
   await monitorTabBtn.click();

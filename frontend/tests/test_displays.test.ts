@@ -26,7 +26,7 @@ test('test opening a display does not block opening a UART', async ({
   await getTerminalTabLocator(page, 'Displays-btn');
 
   await enterCommand(monitor, 'showAnalyzer sysbus.usart1');
-  await expect(page.getByTestId('UARTs-btn')).toBeVisible();
+  await expect(page.getByTestId('UART-btn')).toBeVisible();
 });
 
 test('test running script, open display and stream frames', async ({

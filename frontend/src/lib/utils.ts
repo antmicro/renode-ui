@@ -23,7 +23,7 @@ export const typeToIcon = (t: PanelType): typeof Icon => {
       return SquareTerminal;
     case 'Renode Logs':
       return Logs;
-    case 'UARTs':
+    case 'UART':
       return ArrowRightLeft;
     case 'Sensors':
       return Radio;
@@ -45,7 +45,7 @@ export const typeToComponent = (t: string) => {
     case 'Monitor':
     case 'Renode Logs':
       return Terminal;
-    case 'UARTs':
+    case 'UART':
       return UART;
     case 'Sensors':
       return Sensors;
@@ -66,7 +66,7 @@ export const typeToEndpoint = (t: string, machine?: string, peripheral?: string)
       return '/monitor';
     case 'Renode Logs':
       return '/logs';
-    case 'UARTs':
+    case 'UART':
       return `/uart/${encodeURIComponent(machine!)}/${encodeURIComponent(peripheral!)}`;
     case 'Displays':
       return `/display/${encodeURIComponent(machine!)}/${encodeURIComponent(peripheral!)}`;

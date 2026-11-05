@@ -70,7 +70,7 @@ interface CreatePanelArgs {
 
 const DEFAULT_PANEL_DIRECTION: Partial<Record<PanelType, { direction: string }>> = {
   'Renode Logs': { direction: 'below' },
-  UARTs: { direction: 'right' },
+  UART: { direction: 'right' },
   Displays: { direction: 'right' },
   SPI: { direction: 'right' },
   CAN: { direction: 'right' },
@@ -127,7 +127,7 @@ export const createUartPanel = async ({
 }) => {
   await createPanel({
     dockview,
-    panelType: 'UARTs',
+    panelType: 'UART',
     predefinedMachine: uartArgs.machineName,
     predefinedPeripheral: uartArgs.name,
   });
@@ -219,7 +219,7 @@ export const registerWSProxyCallbacks = ({
 
     for (const [id, type] of openPanelsManager.entries()) {
       if (
-        type === 'UARTs' ||
+        type === 'UART' ||
         type === 'Sensors' ||
         type === 'Displays' ||
         type === 'CAN' ||
