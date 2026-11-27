@@ -7,10 +7,7 @@ cd $MAIN_DIR
 ARCH="$(uname -m)"
 OS="$OSTYPE"
 
-WS_API_BUILD=$(grep -o 'typescript+[0-9]*git[0-9a-f]*' frontend/package.json)
-RENODE_SHA="${WS_API_BUILD#*git}"
-RENODE_VERSION=$(wget -qO- "https://raw.githubusercontent.com/renode/renode/$RENODE_SHA/tools/version")
-RENODE_BUILD="renode-$RENODE_VERSION+git$RENODE_SHA"
+RENODE_BUILD="renode-latest"
 
 if [ ! -d "renode-portable" ]; then
 	mkdir renode-portable
