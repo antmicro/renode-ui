@@ -26,6 +26,7 @@ import {
   waitForNoTerminalsLoading,
   type PanelType,
 } from '$lib/store.svelte';
+import { KeyboardManagerError } from '$lib/keyboard.svelte';
 
 const disableNotAllowedOverlay = (dock: DockviewApi) => {
   dock.onWillShowOverlay((e) => {
@@ -211,7 +212,17 @@ export const registerWSProxyCallbacks = ({
   }
 
   ws.registerUICommandCallback((e) => {
-    ACTIONS_MANAGER.resolveAction(e.action, e.arguments);
+    try {
+      ACTIONS_MANAGER.resolveAction(e.action, e.arguments);
+    } catch (e) {
+      if (e instanceof KeyboardManagerError) {
+        // Keybinding is invalid or already registered.
+        // Do not treat as an error, until there is a mechanism to unregister keybindings.
+        console.log(`Ignored error: ${e}`);
+      } else {
+        throw e;
+      }
+    }
   });
   ws.registerClearCommandCallback(() => {
     const idsToRemove = [];

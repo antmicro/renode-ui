@@ -12,7 +12,7 @@ export interface Keybinding {
 
 type KeybindingCanonical = string & { readonly _keybinding_canonical_: never };
 
-class KeyboardManagerError extends Error {
+export class KeyboardManagerError extends Error {
   constructor(message: string) {
     super(message);
     this.name = 'KeyboardManagerError';
