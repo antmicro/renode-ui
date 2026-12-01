@@ -118,23 +118,13 @@ export const registerWSProxy = async () => {
   return ws;
 };
 
-export const createUartAndSensorPanels = async ({
+export const createUartPanel = async ({
   dockview,
   uartArgs,
 }: {
   dockview: DockviewApi;
   uartArgs: UartOpenedArgs;
 }) => {
-  const openedPanels = new Set(openPanelsManager.values());
-  if (!openedPanels.has('Sensors')) {
-    await createPanel({
-      dockview,
-      panelType: 'Sensors',
-      predefinedMachine: uartArgs.machineName,
-      keepFocus: true,
-    });
-  }
-
   await createPanel({
     dockview,
     panelType: 'UARTs',
@@ -260,9 +250,7 @@ export const registerWSProxyCallbacks = ({
     ws.registerCanOpenedCallback(() => {});
     ws.registerSpiOpenedCallback(() => {});
   } else {
-    ws.registerUartOpenedCallback(async (e) =>
-      createUartAndSensorPanels({ dockview, uartArgs: e }),
-    );
+    ws.registerUartOpenedCallback(async (e) => createUartPanel({ dockview, uartArgs: e }));
     ws.registerDisplayOpenedCallback(async (e) => createDisplayPanel({ dockview, displayArgs: e }));
     ws.registerCanOpenedCallback(async (e) => createCanPanel({ dockview, canArgs: e }));
     ws.registerSpiOpenedCallback(async (e) => createSpiPanel({ dockview, spiArgs: e }));

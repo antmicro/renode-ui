@@ -29,7 +29,7 @@
     focusMonitor,
     registerWSProxyCallbacks,
     registerWSProxyActions,
-    createUartAndSensorPanels,
+    createUartPanel,
     createDisplayPanel,
     createCanPanel,
     createSpiPanel,
@@ -446,7 +446,7 @@
           await createWorkbenchUI(params, dockview);
           const uartArgs = await runInCloud?.getRestoreState?.();
           if (uartArgs) {
-            await createUartAndSensorPanels({ dockview, uartArgs });
+            await createUartPanel({ dockview, uartArgs });
           }
           break;
       }
