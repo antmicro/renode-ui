@@ -10,8 +10,8 @@ import {
   type SpiOpenedArgs,
   type SensorType,
   Sensor,
-  SensorTypeFromString,
   GetSensorSourceValue,
+  SensorValueRepresentation,
 } from 'renode-ws-api';
 import {
   ACTIONS_MANAGER,
@@ -274,12 +274,11 @@ export const registerWSProxyActions = () => {
       machine: string;
       peripheral: string;
       measurand: SensorType;
-      type: 'raw' | 'percent' | 'discrete';
+      type: SensorValueRepresentation;
       value: any;
     }) => {
       const sensor = new Sensor(machine, peripheral, { [measurand]: type });
-      const sensorType = SensorTypeFromString(measurand);
-      const sensorValue = GetSensorSourceValue(sensorType!, type, value, true);
+      const sensorValue = GetSensorSourceValue(measurand, type, value, true);
       ws.setSensorSourceValue(sensor, measurand, type, sensorValue);
     },
     { description: 'Set sensor value' },
@@ -297,12 +296,11 @@ export const registerWSProxyActions = () => {
       machine: string;
       peripheral: string;
       measurand: SensorType;
-      type: 'raw' | 'percent';
+      type: Extract<SensorValueRepresentation, 'raw' | 'percent'>;
       value: number;
     }) => {
       const sensor = new Sensor(machine, peripheral, { [measurand]: type });
-      const sensorType = SensorTypeFromString(measurand);
-      const sensorValue = GetSensorSourceValue(sensorType!, type, value, true);
+      const sensorValue = GetSensorSourceValue(measurand, type, value, true);
       ws.setSensorSourceRelativeValue(sensor, measurand, type, sensorValue);
     },
     { description: 'Change sensor value relatively' },

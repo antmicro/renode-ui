@@ -1,6 +1,6 @@
 {
   "name": "renode-ui",
-  "version": "1.16.1",
+  "version": "1.16.2",
   "scripts": {
     "dev": "vite dev",
     "preview": "vite preview",
@@ -57,6 +57,6 @@
     "bits-ui": "^2.18.1",
     "dockview-core": "^5.2.0",
     "gridstack": "^14.1.0",
-    "renode-ws-api": "git+https://git@github.com/antmicro/renode-ws-api.git#09fb108eee38537a574a07108237516b289f99ee"
+    "renode-ws-api": "git+https://git@github.com/antmicro/renode-ws-api.git#0624b0daaa500d776b321ac243da53fe38a76ff8"
   }
 }

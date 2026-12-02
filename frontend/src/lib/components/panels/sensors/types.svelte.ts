@@ -4,6 +4,7 @@ import {
   SensorType,
   Sensor as RenodeSensor,
   GetSensorSourceValue,
+  SensorValueRepresentation,
 } from 'renode-ws-api';
 
 export interface MachinePeripherals {
@@ -46,9 +47,9 @@ export class Sensor {
     this.value = await ws?.getSensorSourceValue(this.sensor, this.measurand, 'raw');
     if (!this.value) {
       if (
-        this.measurand === SensorType.MagneticFluxDensity ||
-        this.measurand === SensorType.Acceleration ||
-        this.measurand === SensorType.AngularRate
+        this.measurand === 'magnetic-flux-density' ||
+        this.measurand === 'acceleration' ||
+        this.measurand === 'angular-rate'
       ) {
         this.value = {
           sample: { x: 0, y: 0, z: 0 },
@@ -70,11 +71,7 @@ export class Sensor {
     }
   }
 
-  public async setValue(
-    ws: RenodeProxySession,
-    type: 'raw' | 'percent' | 'discrete',
-    value: number,
-  ) {
+  public async setValue(ws: RenodeProxySession, type: SensorValueRepresentation, value: number) {
     const sensorValue = GetSensorSourceValue(this.measurand, type, value, true);
     await ws.setSensorSourceValue(this.sensor, this.measurand, type, sensorValue);
     await this.update(ws);
@@ -88,9 +85,9 @@ export class Sensor {
     let sensorValue = await ws?.getSensorSourceValue(sensor, measurand, 'raw');
     if (!sensorValue) {
       if (
-        measurand === SensorType.MagneticFluxDensity ||
-        measurand === SensorType.Acceleration ||
-        measurand === SensorType.AngularRate
+        measurand === 'magnetic-flux-density' ||
+        measurand === 'acceleration' ||
+        measurand === 'angular-rate'
       ) {
         sensorValue = {
           sample: { x: 0, y: 0, z: 0 },
@@ -118,23 +115,23 @@ export class Sensor {
 
   public static typeToUnit = (type: SensorType) => {
     switch (type) {
-      case SensorType.Temperature:
+      case 'temperature':
         return '°C';
-      case SensorType.Acceleration:
+      case 'acceleration':
         return 'g';
-      case SensorType.AngularRate:
+      case 'angular-rate':
         return 'rad/s';
-      case SensorType.Voltage:
+      case 'voltage':
         return 'V';
-      case SensorType.ECG:
+      case 'ecg':
         return 'nV';
-      case SensorType.Humidity:
+      case 'humidity':
         return '%RH';
-      case SensorType.Pressure:
+      case 'pressure':
         return 'Pa';
-      case SensorType.MagneticFluxDensity:
+      case 'magnetic-flux-density':
         return 'nT';
-      case SensorType.Illuminance:
+      case 'illuminance':
         return 'lx';
     }
   };
