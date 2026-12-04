@@ -1,5 +1,7 @@
 variables:
   RENODE_VERSION: 'master'
+  # If WS_API_VERSION is set empty, the pinned version from package.json is used.
+  WS_API_VERSION: ''
 
 include:
   - project: repositories/renode-theia-ci
