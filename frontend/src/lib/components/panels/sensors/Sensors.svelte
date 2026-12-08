@@ -88,12 +88,11 @@
               headerLeft={name}
               subHeaderLeft={machine}
               headerRight={sampleFormatter(sensor.value)}
-              forceDisplayMode="percentage"
-              minimumValue={0}
-              maximumValue={100}
-              value={sensor.percentage!.value as number}
+              minimumValue={sensor.capabilities.boundValues!.minimum.value as number}
+              maximumValue={sensor.capabilities.boundValues!.maximum.value as number}
+              value={sensor.value.value as number}
               format={formatterFromSample(sensor.value)}
-              valueChanged={(value) => commitSensorValue(sensor, 'percent', value)}
+              valueChanged={(value) => commitSensorValue(sensor, 'raw', value)}
             />
           </GridStackItem>
         {:else}
