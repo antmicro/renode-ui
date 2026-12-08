@@ -28,8 +28,8 @@ export const ledNamesToLeds = (machine: string, ledNames: string[] = []): LED[] 
     colour: tryGuessColour(name),
   }));
 
-export const btnNamesToBtns = (btnNames: string[] = []): Button[] =>
-  btnNames.map((name) => ({ active: false, name: name }));
+export const btnNamesToBtns = (machine: string, btnNames: string[] = []): Button[] =>
+  btnNames.map((name) => ({ active: false, name: name, machine }));
 
 export const machToPeripherals = async (ws: RenodeProxySession | undefined, mach: string) => {
   const proxySensors = (await ws?.getSensors(mach)) ?? [];

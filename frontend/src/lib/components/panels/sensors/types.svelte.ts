@@ -148,6 +148,7 @@ export interface LED {
 
 export interface Button {
   readonly name: string;
+  readonly machine: string;
   active: boolean;
 }
 

@@ -7,9 +7,15 @@
   import WidgetRadio from '../widgets/WidgetRadio.svelte';
   import WidgetRadioHorizontal from '../widgets/WidgetRadioHorizontal.svelte';
   import WidgetLight from '../widgets/WidgetLight.svelte';
-  import { ledNamesToLeds, machToPeripherals } from './utils';
-  import type { LED, Sensor } from './types.svelte';
-  import type { EventCallback, LedStateChangedArgs, SensorValue } from 'renode-ws-api';
+  import WidgetSwitchInline from '../widgets/WidgetSwitchInline.svelte';
+  import { btnNamesToBtns, ledNamesToLeds, machToPeripherals } from './utils';
+  import type { Button, LED, Sensor } from './types.svelte';
+  import type {
+    EventCallback,
+    LedStateChangedArgs,
+    ButtonStateChangedArgs,
+    SensorValue,
+  } from 'renode-ws-api';
   import { onMount } from 'svelte';
 
   function sampleFormatter(sample: SensorValue): string {
@@ -34,6 +40,7 @@
 
   let sensors: SensorEntry[] = $state([]);
   let leds: LED[] = $state([]);
+  let buttons: Button[] = $state([]);
 
   async function updateSensorValues(): Promise<void> {
     const ws = getRenodeWSManager();
@@ -61,9 +68,26 @@
     led.activated = value;
   };
 
+  const buttonStateChangedCallback = function ({
+    machineName,
+    name,
+    value,
+  }: ButtonStateChangedArgs) {
+    let button = buttons.find((e) => e.name == name && e.machine == machineName);
+    if (!button) {
+      return;
+    }
+
+    button.active = value;
+  };
+
   const getMachinesSensors = async () => {
     getRenodeWSManager().unregisterLedStateChangedCallback(
       ledStateChangedCallback as EventCallback,
+    );
+
+    getRenodeWSManager().unregisterButtonStateChangedCallback(
+      buttonStateChangedCallback as EventCallback,
     );
 
     const machineNames = await getRenodeWSManager().getMachines();
@@ -84,9 +108,16 @@
 
       const availableLeds = await getRenodeWSManager().getLeds(machine);
       leds = [...leds, ...ledNamesToLeds(machine, availableLeds)];
+
+      const availableButtons = await getRenodeWSManager().getButtons(machine);
+      buttons = [...buttons, ...btnNamesToBtns(machine, availableButtons)];
     }
 
     getRenodeWSManager().registerLedStateChangedCallback(ledStateChangedCallback as EventCallback);
+
+    getRenodeWSManager().registerButtonStateChangedCallback(
+      buttonStateChangedCallback as EventCallback,
+    );
 
     decrementLoadingTerminalsAmount();
   };
@@ -168,6 +199,17 @@
               header={led.name.split('.').pop()!}
               subHeader={led.machine}
               value={led.activated}
+            />
+          {/each}
+        </GridStackItem>
+      {/if}
+      {#if buttons.length > 0}
+        <GridStackItem header="Buttons">
+          {#each buttons as button}
+            <WidgetSwitchInline
+              header={button.name.split('.').pop()!}
+              subHeader={button.machine}
+              value={button.active}
             />
           {/each}
         </GridStackItem>
