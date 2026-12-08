@@ -5,6 +5,7 @@
   import WidgetSlider from '../widgets/WidgetSlider.svelte';
   import WidgetNumber from '../widgets/WidgetNumber.svelte';
   import WidgetRadio from '../widgets/WidgetRadio.svelte';
+  import WidgetRadioHorizontal from '../widgets/WidgetRadioHorizontal.svelte';
   import { machToPeripherals } from './utils';
   import type { Sensor } from './types.svelte';
   import type { SensorValue } from 'renode-ws-api';
@@ -104,7 +105,13 @@
           </GridStackItem>
         {:else if sensor.capabilities.namedValues}
           <GridStackItem>
-            <WidgetRadio
+            {const RadioWidget = $derived(
+              Object.keys(sensor.capabilities.namedValues).length > 4
+                ? WidgetRadio
+                : WidgetRadioHorizontal,
+            )}
+
+            <RadioWidget
               headerLeft={name}
               subHeaderLeft={machine}
               headerRight={sampleFormatter(sensor.value)}
