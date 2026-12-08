@@ -12,6 +12,25 @@
 
   let { children, ...options }: Props = $props();
 
+  let scheduledResize: number | undefined = undefined;
+
+  export const onResize = () => {
+    clearTimeout(scheduledResize);
+    scheduledResize = setTimeout(resizeElements, 100);
+
+    context.grid?.onResize();
+  };
+
+  const resizeElements = () => {
+    if (!context.grid) return;
+
+    scheduledResize = undefined;
+    for (let element of context.grid!.getGridItems()) {
+      context.grid?.update(element, { h: 1 });
+      context.grid!.resizeToContent(element);
+    }
+  };
+
   $effect(() => {
     if (context.grid) return;
 

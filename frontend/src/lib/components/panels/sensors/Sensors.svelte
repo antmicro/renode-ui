@@ -17,6 +17,14 @@
     SensorValue,
   } from 'renode-ws-api';
   import { onMount } from 'svelte';
+  import type { DockviewPanelApi } from 'dockview-core';
+
+  interface Props {
+    api: DockviewPanelApi;
+  }
+
+  const { api }: Props = $props();
+  let gridStack: GridStack | null = $state(null);
 
   function sampleFormatter(sample: SensorValue): string {
     return `${sample.value.toFixed(2)} ${sample.unit}`;
@@ -124,6 +132,12 @@
 
   onMount(() => {
     const updater = setInterval(updateSensorValues, 1000 / 5);
+    // NOTE: We assume that each group contains exactly one panel
+    api.group.api.setConstraints({ minimumWidth: 300 });
+    api.onDidDimensionsChange(() => {
+      gridStack?.onResize();
+    });
+
     return () => {
       clearInterval(updater);
     };
@@ -135,12 +149,13 @@
 {:then}
   <div class="container">
     <GridStack
+      bind:this={gridStack}
       mode="compact"
       animate={false}
       cellHeight={36}
       margin={9}
       sizeToContent={true}
-      columnOpts={{ columnWidth: 300, columnMax: 4 }}
+      columnOpts={{ columnWidth: 350, columnMax: 4 }}
     >
       {#each sensors as { machine, name, sensor }}
         {#if sensor.capabilities.boundValues}
