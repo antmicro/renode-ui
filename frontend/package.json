@@ -37,26 +37,26 @@
     }
   },
   "devDependencies": {
-    "@playwright/test": "^1.59.1",
-    "@sveltejs/adapter-static": "^3.0.10",
-    "@sveltejs/kit": "^2.57.1",
-    "@sveltejs/package": "^2.5.7",
-    "@sveltejs/vite-plugin-svelte": "^7.0.0",
-    "@types/node": "^25.6.0",
-    "globals": "^17.5.0",
+    "@playwright/test": "^1.65.2",
+    "@sveltejs/adapter-static": "^3.0.11",
+    "@sveltejs/kit": "^2.70.4",
+    "@sveltejs/package": "^2.5.8",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^25.9.12",
+    "globals": "^17.15.0",
     "npm-run-all": "^4.1.5",
-    "prettier": "^3.8.3",
-    "prettier-plugin-svelte": "^3.5.1",
-    "svelte": "^5.55.4",
-    "svelte-check": "^4.4.6",
-    "typescript": "^6.0.2",
-    "vite": "^8.0.8"
+    "prettier": "^3.10.2",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
   },
   "dependencies": {
-    "@lucide/svelte": "^1.70.0",
-    "bits-ui": "^2.18.1",
+    "@lucide/svelte": "^1.88.0",
+    "bits-ui": "^2.24.0",
     "dockview-core": "^5.2.0",
-    "gridstack": "^14.1.0",
+    "gridstack": "^14.1.1",
     "renode-ws-api": "git+https://git@github.com/antmicro/renode-ws-api.git#a66255217331a3768086a91770ff8bb30425d32b"
   }
 }
