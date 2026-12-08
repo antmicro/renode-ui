@@ -96,7 +96,10 @@
             />
           </GridStackItem>
         {:else}
-          <GridStackItem>
+          {let preventDragging = $state(false)}
+          {const callback = (value: unknown) => commitSensorValue(sensor, 'raw', value)}
+
+          <GridStackItem noMove={preventDragging}>
             <WidgetNumber
               headerLeft={name}
               subHeaderLeft={machine}
@@ -104,6 +107,8 @@
               value={sensor.value.value as number}
               precision={2}
               unit={sensor.value.unit}
+              bind:editing={preventDragging}
+              valueChanged={sensor.capabilities.readOnly ? undefined : callback}
             />
           </GridStackItem>
         {/if}
