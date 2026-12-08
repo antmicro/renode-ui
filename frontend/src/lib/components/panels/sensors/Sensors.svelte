@@ -95,7 +95,7 @@
       const peripherals = await machToPeripherals(getRenodeWSManager(), machine);
       for (const peripheral of peripherals) {
         // NOTE: Ignore trivial sources
-        if (peripheral.name.match(/adc[0-9]+-channel[0-9]+/) !== null) {
+        if (peripheral.name.match(/adc[0-9]*-channel[0-9]+/) !== null) {
           continue;
         }
 
