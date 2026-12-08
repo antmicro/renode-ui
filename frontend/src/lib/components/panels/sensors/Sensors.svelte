@@ -4,6 +4,7 @@
   import GridStackItem from '../GridStackItem.svelte';
   import WidgetSlider from '../widgets/WidgetSlider.svelte';
   import WidgetNumber from '../widgets/WidgetNumber.svelte';
+  import WidgetRadio from '../widgets/WidgetRadio.svelte';
   import { machToPeripherals } from './utils';
   import type { Sensor } from './types.svelte';
   import type { SensorValue } from 'renode-ws-api';
@@ -15,6 +16,12 @@
 
   function formatterFromSample(sample: SensorValue): (number: number) => string {
     return (value) => `${value.toFixed(2)} ${sample.unit}`;
+  }
+
+  function getSortedNamedValues(values: Record<string, SensorValue>): [string, SensorValue][] {
+    return Object.entries(values).sort(
+      ([_, sampleA], [__, sampleB]) => sampleA.value - sampleB.value,
+    );
   }
 
   interface SensorEntry {
@@ -93,6 +100,18 @@
               value={sensor.value.value as number}
               format={formatterFromSample(sensor.value)}
               valueChanged={(value) => commitSensorValue(sensor, 'raw', value)}
+            />
+          </GridStackItem>
+        {:else if sensor.capabilities.namedValues}
+          <GridStackItem>
+            <WidgetRadio
+              headerLeft={name}
+              subHeaderLeft={machine}
+              headerRight={sampleFormatter(sensor.value)}
+              value={sensor.discrete!.value as string}
+              elements={getSortedNamedValues(sensor.capabilities.namedValues)}
+              format={(sample) => sampleFormatter(sample)}
+              valueChanged={(value) => commitSensorValue(sensor, 'discrete', value)}
             />
           </GridStackItem>
         {:else}
