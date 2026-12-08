@@ -277,7 +277,7 @@ export const registerWSProxyActions = () => {
       type: SensorValueRepresentation;
       value: any;
     }) => {
-      const sensor = new Sensor(machine, peripheral, { [measurand]: type });
+      const sensor = new Sensor(machine, peripheral, {});
       const sensorValue = GetSensorSourceValue(measurand, type, value, true);
       ws.setSensorSourceValue(sensor, measurand, type, sensorValue);
     },
@@ -299,7 +299,7 @@ export const registerWSProxyActions = () => {
       type: Extract<SensorValueRepresentation, 'raw' | 'percent'>;
       value: number;
     }) => {
-      const sensor = new Sensor(machine, peripheral, { [measurand]: type });
+      const sensor = new Sensor(machine, peripheral, {});
       const sensorValue = GetSensorSourceValue(measurand, type, value, true);
       ws.setSensorSourceRelativeValue(sensor, measurand, type, sensorValue);
     },

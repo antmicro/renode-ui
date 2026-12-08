@@ -36,7 +36,7 @@
   async function commitSensorValue(
     sensor: Sensor,
     type: 'raw' | 'percent' | 'discrete',
-    newValue: number,
+    newValue: unknown,
   ) {
     const ws = getRenodeWSManager();
     await sensor.setValue(ws, type, newValue);
@@ -64,7 +64,9 @@
 
   onMount(() => {
     const updater = setInterval(updateSensorValues, 1000 / 5);
-    return () => clearInterval(updater);
+    return () => {
+      clearInterval(updater);
+    };
   });
 </script>
 
@@ -80,7 +82,7 @@
       columnOpts={{ columnWidth: 300, columnMax: 4 }}
     >
       {#each sensors as { machine, name, sensor }}
-        {#if sensor.types.includes('percent')}
+        {#if sensor.capabilities.boundValues}
           <GridStackItem>
             <WidgetSlider
               headerLeft={name}
@@ -101,7 +103,7 @@
               subHeaderLeft={machine}
               headerRight={sampleFormatter(sensor.value)}
               value={sensor.value.value as number}
-              precission={2}
+              precision={2}
               unit={sensor.value.unit}
             />
           </GridStackItem>

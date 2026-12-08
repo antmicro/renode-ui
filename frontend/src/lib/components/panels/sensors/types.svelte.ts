@@ -5,6 +5,7 @@ import {
   Sensor as RenodeSensor,
   GetSensorSourceValue,
   SensorValueRepresentation,
+  type MeasurandInfo,
 } from 'renode-ws-api';
 
 export interface MachinePeripherals {
@@ -21,7 +22,7 @@ export interface Peripheral {
 
 export class Sensor {
   readonly sensor: RenodeSensor;
-  readonly types: string[];
+  readonly capabilities: MeasurandInfo;
   readonly measurand: SensorType;
   value: SensorValue;
   percentage?: SensorValue;
@@ -29,14 +30,14 @@ export class Sensor {
 
   private constructor(
     sensor: RenodeSensor,
-    types: string[],
+    capabilities: MeasurandInfo,
     measurand: SensorType,
     value: SensorValue,
     percentage?: SensorValue,
     discrete?: SensorValue,
   ) {
     this.sensor = sensor;
-    this.types = types;
+    this.capabilities = capabilities;
     this.measurand = measurand;
     this.value = $state(value);
     this.percentage = $state(percentage);
@@ -60,18 +61,18 @@ export class Sensor {
       }
     }
 
-    if (this.types.includes('percent')) {
+    if (this.capabilities.minimumValue !== undefined) {
       let percentageValue = await ws?.getSensorSourceValue(this.sensor, this.measurand, 'percent');
       this.percentage = percentageValue;
     }
 
-    if (this.types.includes('discrete')) {
+    if (this.capabilities.namedValues !== undefined) {
       let discreteValue = await ws?.getSensorSourceValue(this.sensor, this.measurand, 'discrete');
       this.discrete = discreteValue;
     }
   }
 
-  public async setValue(ws: RenodeProxySession, type: SensorValueRepresentation, value: number) {
+  public async setValue(ws: RenodeProxySession, type: SensorValueRepresentation, value: unknown) {
     const sensorValue = GetSensorSourceValue(this.measurand, type, value, true);
     await ws.setSensorSourceValue(this.sensor, this.measurand, type, sensorValue);
     await this.update(ws);
@@ -100,12 +101,12 @@ export class Sensor {
 
     const returnObject = new Sensor(sensor, sensor.measurands[measurand]!, measurand, sensorValue);
 
-    if (returnObject.types.includes('percent')) {
+    if (returnObject.capabilities.minimumValue) {
       let percentageValue = await ws?.getSensorSourceValue(sensor, measurand, 'percent');
       returnObject.percentage = percentageValue;
     }
 
-    if (returnObject.types.includes('discrete')) {
+    if (returnObject.capabilities.namedValues) {
       let discreteValue = await ws?.getSensorSourceValue(sensor, measurand, 'discrete');
       returnObject.discrete = discreteValue;
     }
