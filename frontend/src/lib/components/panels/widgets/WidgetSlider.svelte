@@ -30,8 +30,6 @@
   // svelte-ignore state_referenced_locally
   let displayMode: DisplayMode = $state(forceDisplayMode ?? 'absolute');
   let draft: number | null = $state(null);
-  let leftLabelWidth: number = $state(0);
-  let rightLabelWidth: number = $state(0);
   let gesture = 0;
 
   const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
@@ -89,12 +87,8 @@
     <div class="slider-header-left">{headerLeft} <span class="muted">• {subHeaderLeft}</span></div>
     <div class="slider-header-right">{headerRight}</div>
   </div>
-  <div class="slider-content" style:--progress="{percentage}%">
-    <div
-      class="slider-value"
-      style:--left-boundary={`${leftLabelWidth / 2}px`}
-      style:--right-boundary={`${rightLabelWidth / 2}px`}
-    >
+  <div class="slider-content {draft && 'no-transition'}" style:--progress="{percentage}%">
+    <div class="slider-value">
       {display(currentValue, percentage, currentValue.toFixed(2))}
     </div>
     <div class="slider-element" role="none" {onpointerdown} {onpointermove} {onlostpointercapture}>
@@ -108,10 +102,10 @@
       ></div>
     </div>
     <div class="slider-labels">
-      <button onclick={toggleDisplay} bind:clientWidth={leftLabelWidth}>
+      <button onclick={toggleDisplay}>
         {display(minimumValue, 0)}
       </button>
-      <button onclick={toggleDisplay} bind:clientWidth={rightLabelWidth}>
+      <button onclick={toggleDisplay}>
         {display(maximumValue, 100)}
       </button>
     </div>
@@ -119,6 +113,12 @@
 </div>
 
 <style>
+  @property --progress {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 50%;
+  }
+
   button {
     all: unset;
   }
@@ -132,6 +132,7 @@
     font-weight: 400;
     display: flex;
     flex-direction: column;
+    gap: 10px;
   }
 
   .slider-header {
@@ -140,6 +141,7 @@
     font-size: 12px;
     font-weight: 400;
     width: 100%;
+    line-height: 1;
   }
 
   .slider-header-left {
@@ -153,25 +155,35 @@
   }
 
   .slider-content {
+    --transition-time: 0.2s;
+
     color: var(--ds-foreground-muted-green);
     font-family: var(--ds-font-family-mono);
     font-size: 40px;
     font-weight: 400;
+    padding: 0 18px;
+  }
+
+  .slider-content.no-transition {
+    --transition-time: 0s;
   }
 
   .slider-value {
     position: relative;
     width: fit-content;
     pointer-events: none;
-    left: clamp(var(--left-boundary), var(--progress), 100% - var(--right-boundary));
+    left: var(--progress);
     transform: translateX(-50%) translateY(50%);
     white-space: nowrap;
     text-align: center;
     font-size: 12px;
     color: var(--ds-emphasis-blue);
+    transition: --progress ease-out var(--transition-time);
   }
 
   .slider-element {
+    position: relative;
+
     touch-action: none;
     margin: 18px 0;
     height: 8px;
@@ -183,10 +195,32 @@
       var(--ds-emphasis-blue) var(--progress),
       var(--ds-surface-active) var(--progress)
     );
+    transition: --progress ease-out var(--transition-time);
+  }
+
+  .slider-element::before,
+  .slider-element::after {
+    content: '';
+    display: inline-block;
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--ds-emphasis-blue);
+    transform: translateY(-2px) translateX(-50%);
+  }
+
+  .slider-element::before {
+    left: 0%;
+  }
+
+  .slider-element::after {
+    left: 100%;
+    background-color: var(--ds-surface-active);
   }
 
   .slider-knob {
-    position: relative;
+    position: absolute;
 
     top: -8px;
     left: var(--progress);
@@ -204,6 +238,8 @@
       var(--ds-background-secondary) 100%
     );
     cursor: grab;
+    transition: --progress ease-out var(--transition-time);
+    z-index: 1;
   }
 
   .slider-labels {
@@ -211,6 +247,14 @@
     justify-content: space-between;
     color: var(--ds-emphasis);
     font-size: 12px;
-    margin-top: 12px;
+    line-height: 1;
+  }
+
+  .slider-labels :first-child {
+    transform: translateX(-50%);
+  }
+
+  .slider-labels :last-child {
+    transform: translateX(50%);
   }
 </style>
