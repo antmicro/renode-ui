@@ -19,9 +19,10 @@ export const tryGuessColour = (name: string): LEDColour => {
   return Object.values(LEDColour).find((col) => name.includes(col)) || LEDColour.UNKNOWN;
 };
 
-export const ledNamesToLeds = (ledNames: string[] = []): LED[] =>
+export const ledNamesToLeds = (machine: string, ledNames: string[] = []): LED[] =>
   ledNames.map((name) => ({
     activated: false,
+    machine,
     name,
     changeableColour: false,
     colour: tryGuessColour(name),

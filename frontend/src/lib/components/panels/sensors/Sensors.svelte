@@ -6,9 +6,10 @@
   import WidgetNumber from '../widgets/WidgetNumber.svelte';
   import WidgetRadio from '../widgets/WidgetRadio.svelte';
   import WidgetRadioHorizontal from '../widgets/WidgetRadioHorizontal.svelte';
-  import { machToPeripherals } from './utils';
-  import type { Sensor } from './types.svelte';
-  import type { SensorValue } from 'renode-ws-api';
+  import WidgetLight from '../widgets/WidgetLight.svelte';
+  import { ledNamesToLeds, machToPeripherals } from './utils';
+  import type { LED, Sensor } from './types.svelte';
+  import type { EventCallback, LedStateChangedArgs, SensorValue } from 'renode-ws-api';
   import { onMount } from 'svelte';
 
   function sampleFormatter(sample: SensorValue): string {
@@ -32,6 +33,7 @@
   }
 
   let sensors: SensorEntry[] = $state([]);
+  let leds: LED[] = $state([]);
 
   async function updateSensorValues(): Promise<void> {
     const ws = getRenodeWSManager();
@@ -50,7 +52,20 @@
     await sensor.setValue(ws, type, newValue);
   }
 
+  const ledStateChangedCallback = function ({ machineName, name, value }: LedStateChangedArgs) {
+    let led = leds.find((e) => e.name == name && e.machine == machineName);
+    if (!led) {
+      return;
+    }
+
+    led.activated = value;
+  };
+
   const getMachinesSensors = async () => {
+    getRenodeWSManager().unregisterLedStateChangedCallback(
+      ledStateChangedCallback as EventCallback,
+    );
+
     const machineNames = await getRenodeWSManager().getMachines();
     for (const machine of machineNames) {
       const peripherals = await machToPeripherals(getRenodeWSManager(), machine);
@@ -66,7 +81,13 @@
           sensor: peripheral.sensors[0],
         });
       }
+
+      const availableLeds = await getRenodeWSManager().getLeds(machine);
+      leds = [...leds, ...ledNamesToLeds(machine, availableLeds)];
     }
+
+    getRenodeWSManager().registerLedStateChangedCallback(ledStateChangedCallback as EventCallback);
+
     decrementLoadingTerminalsAmount();
   };
 
@@ -85,7 +106,8 @@
     <GridStack
       mode="compact"
       animate={false}
-      cellHeight={32}
+      cellHeight={36}
+      margin={9}
       sizeToContent={true}
       columnOpts={{ columnWidth: 300, columnMax: 4 }}
     >
@@ -139,6 +161,17 @@
           </GridStackItem>
         {/if}
       {/each}
+      {#if leds.length > 0}
+        <GridStackItem header="LEDs">
+          {#each leds as led}
+            <WidgetLight
+              header={led.name.split('.').pop()!}
+              subHeader={led.machine}
+              value={led.activated}
+            />
+          {/each}
+        </GridStackItem>
+      {/if}
     </GridStack>
   </div>
 {/await}

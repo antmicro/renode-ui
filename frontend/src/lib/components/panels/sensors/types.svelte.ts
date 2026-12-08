@@ -140,6 +140,7 @@ export class Sensor {
 
 export interface LED {
   readonly name: string;
+  readonly machine: string;
   readonly changeableColour: boolean;
   colour: LEDColour;
   activated: boolean;

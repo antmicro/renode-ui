@@ -19,6 +19,12 @@
     }
   });
 
+  $effect(() => {
+    if (context.grid && gridElement) {
+      context.grid.update(gridElement, options);
+    }
+  });
+
   onDestroy(() => {
     if (context.grid && gridElement) {
       context.grid.removeWidget(gridElement, false, false);
@@ -28,14 +34,16 @@
 </script>
 
 <div class="grid-stack-item" bind:this={element}>
-  <div class={['grid-stack-item-content', header ? 'content-group' : 'content-standalone']}>
-    {#if header}
-      <div class="header" title={header}>
-        <span class="header-text">{header}</span>
+  <div class="grid-stack-item-content">
+    <div class="container {header ? 'content-group' : 'content-standalone'}">
+      {#if header}
+        <div class="header" title={header}>
+          <span class="header-text">{header}</span>
+        </div>
+      {/if}
+      <div class="content">
+        {@render children?.()}
       </div>
-    {/if}
-    <div class="content">
-      {@render children?.()}
     </div>
   </div>
 </div>
@@ -47,23 +55,27 @@
   }
 
   .grid-stack-item-content {
+    border: 1px solid var(--ds-border);
+  }
+
+  .container {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--ds-border);
+    min-height: 100%;
   }
 
   .header {
     display: flex;
     color: #ebebeb;
-    background-color: var(--ds-background-secondary);
-    height: 32px;
-    min-height: 32px;
+    height: 36px;
+    min-height: 36px;
     padding: 0 20px;
     font-family: 'Inter';
-    font-size: 14px;
+    font-size: var(--ds-font-size-m);
     font-weight: bold;
+    font-weight: 700;
     align-items: center;
-    border-bottom: 1px solid var(--ds-border);
+    line-height: 1;
   }
 
   .header-text {
@@ -73,19 +85,26 @@
   }
 
   .content-group > .content {
-    padding: 10px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .content-standalone > .content {
     padding: 10px 20px;
   }
 
-  .grid-stack-item-content.content-group {
+  .content {
+    flex: 1;
+  }
+
+  .content-group {
     color: #a1a1a1;
     background-color: #000000;
   }
 
-  .grid-stack-item-content.content-standalone {
+  .content-standalone {
     color: #ebebeb;
     background-color: var(--ds-background-secondary);
   }
