@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type PointerEventHandler } from 'svelte/elements';
+  import type { PointerEventHandler } from 'svelte/elements';
 
   interface Props {
     headerLeft: string;
