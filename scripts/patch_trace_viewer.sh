@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Adjusts a Playwright HTML report for our docs hosting. Usage: patch_trace_viewer.sh <playwright-report dir>
-set -e
+set -exu
 
 REPORT_DIR="$1"
 
 # The report and trace viewer keep their theme in localStorage under "theme", which the docs
 # host also uses (with values like "dark") and breaks their styling. Use our own key and
 # default to light mode.
-sed -i -E 's/([A-Za-z0-9_$]+)="system",([A-Za-z0-9_$]+)="theme"/\1="light-mode",\2="playwright-report-theme"/' \
+sed -i -E 's/([A-Za-z0-9_$]+)=`system`,([A-Za-z0-9_$]+)=`theme`/\1="light-mode",\2="playwright-report-theme"/' \
   "$REPORT_DIR/index.html" "$REPORT_DIR"/trace/assets/*.js 2> /dev/null || true
 grep -q '"playwright-report-theme"' "$REPORT_DIR/index.html"
 
