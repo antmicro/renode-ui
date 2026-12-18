@@ -57,6 +57,6 @@
     "bits-ui": "^2.24.0",
     "dockview-core": "^5.2.0",
     "gridstack": "^14.1.1",
-    "renode-ws-api": "git+https://git@github.com/antmicro/renode-ws-api.git#a66255217331a3768086a91770ff8bb30425d32b"
+    "renode-ws-api": "git+https://git@github.com/antmicro/renode-ws-api.git#c84d59745690383d91560f8a07bdb6596806eb58"
   }
 }
